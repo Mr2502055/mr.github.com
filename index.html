@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实验任务2-数字展销平台首页-春韵</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            list-style: none;
+            text-decoration: none;
+            font-family: "Microsoft YaHei";
+        }
+
+        .site-header {
+            background: #2c3e50;
+            padding: 10px 0;
+        }
+        .header-container {
+            width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .site-logo img {
+            height: 50px;
+        }
+        .main-nav ul {
+            display: flex;
+            gap: 25px;
+        }
+        .main-nav a {
+            color: white;
+            font-size: 16px;
+            padding: 8px 10px;
+            display: inline-block;
+        }
+
+        #loginBth {
+            background: #e74c3c;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        #loginBth:hover {
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+            transform: scale(1.08);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 150px;
+            display: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 99;
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu a {
+            color: #333;
+            display: block;
+            padding: 8px 12px;
+        }
+
+        .carousel-box {
+            width: 1200px;
+            height: 380px;
+            margin: 15px auto;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        .carousel-slide {
+            width: 100%;
+            height: 1140px;
+            animation: carouselUp 9s infinite linear;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+        }
+        @keyframes carouselUp {
+            0%   { transform: translateY(0); }
+            30%  { transform: translateY(0); }
+            35%  { transform: translateY(-380px); }
+            65%  { transform: translateY(-380px); }
+            70%  { transform: translateY(-760px); }
+            100% { transform: translateY(-760px); }
+        }
+
+        .main-container {
+            width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+        }
+        .sidebar-left {
+            width: 220px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .sidebar-left h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        .category-nav li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        .category-nav a {
+            color: #333;
+        }
+
+        .content-center {
+            flex: 1;
+        }
+        .sidebar-right {
+            width: 240px;
+        }
+
+        .book-showcase h3,
+        .hot-recommend h3,
+        .new-books h3 {
+            font-size: 20px;
+            margin: 15px 0 10px;
+            color: #2c3e50;
+            border-left: 4px solid #e74c3c;
+            padding-left: 8px;
+        }
+        .book-grid {
+            display: flex;
+            gap: 15px;
+        }
+        .book-card {
+            width: 32%;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+        .book-img {
+            position: relative;
+            overflow: hidden;
+        }
+        .book-img img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .book-hover {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            padding: 6px;
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .book-card:hover .book-hover {
+            opacity: 1;
+        }
+        .price {
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        .buy-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .recommend-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .recommend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #eee;
+            padding: 8px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        .recommend-item img {
+            width: 70px;
+            height: 90px;
+            object-fit: cover;
+        }
+        .recommend-item:hover {
+            transform: translateX(10px) scale(1.03);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .book-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .book-table th, .book-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        .book-table th {
+            background: #f5f5f5;
+        }
+
+        .promo-card {
+            background: #fff5cc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .promo-card h3 {
+            color: #e67e22;
+            margin-bottom: 8px;
+        }
+        .promo-card p {
+            margin: 5px 0;
+        }
+
+        .icon-group {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .icon-item {
+            font-size: 28px;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+        .icon-item:hover {
+            transform: rotate(360deg);
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+        .modal-box {
+            background: white;
+            width: 400px;
+            padding: 30px;
+            border-radius: 10px;
+            position: relative;
+        }
+        .close-btn {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .hide {
+            display: none;
+        }
+        .input-group {
+            margin: 15px 0;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .submit-btn {
+            width: 100%;
+            background: #2c3e50;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .toggle-text {
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-container">
+            <div class="site-logo">
+                <img src="img/campus10.jpg" alt="Logo">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">首页</a></li>
+                    <li class="dropdown">
+                        <a href="#">图书分类</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">文学小说</a></li>
+                            <li><a href="#">计算机技术</a></li>
+                            <li><a href="#">经管励志</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">热门推荐</a></li>
+                    <li><a href="#">新书上市</a></li>
+                    <li><a href="#">关于我们</a></li>
+                    <li><a href="#" id="loginBth">登录/注册</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="carousel-box">
+        <div class="carousel-slide">
+            <img src="img/campus7.jpg" alt="轮播1">
+            <img src="img/campus8.jpg" alt="轮播2">
+            <img src="img/campus9.jpg" alt="轮播3">
+        </div>
+    </div>
+
+    <main class="main-container">
+        <aside class="sidebar-left">
+            <h3>图书分类导航</h3>
+            <ul class="category-nav">
+                <li><a href="#">文学小说</a></li>
+                <li><a href="#">计算机技术</a></li>
+                <li><a href="#">经管励志</a></li>
+                <li><a href="#">生活休闲</a></li>
+                <li><a href="#">少儿读物</a></li>
+                <li><a href="#">艺术设计</a></li>
+            </ul>
+        </aside>
+
+        <section class="content-center">
+            <div class="book-showcase">
+                <h3>精选图书</h3>
+                <div class="book-grid">
+                    <div class="book-card">
+                        <div class="book-img">
+                            <img src="img/campus1.jpg" alt="图书">
+                            <div class="book-hover">
+                                <p>点击查看详情</p>
+                            </div>
+                        </div>
+                        <h4>C语言入门到精通</h4>
+                        <p class="price">¥59.9</p>
+                        <a href="#" class="buy-btn">立即购买</a>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-img">
+                            <img src="img/campus2.jpg" alt="图书">
+                            <div class="book-hover">
+                                <p>点击查看详情</p>
+                            </div>
+                        </div>
+                        <h4>Python编程从入门到实践</h4>
+                        <p class="price">¥79.9</p>
+                        <a href="#" class="buy-btn">立即购买</a>
+                    </div>
+                    <div class="book-card">
+                        <div class="book-img">
+                            <img src="img/campus3.jpg" alt="图书">
+                            <div class="book-hover">
+                                <p>点击查看详情</p>
+                            </div>
+                        </div>
+                        <h4>数据结构（C语言版）</h4>
+                        <p class="price">¥69.9</p>
+                        <a href="#" class="buy-btn">立即购买</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hot-recommend">
+                <h3>热门推荐</h3>
+                <div class="recommend-list">
+                    <div class="recommend-item">
+                        <img src="img/campus4.jpg" alt="图书">
+                        <p>计算机网络：自顶向下方法</p>
+                    </div>
+                    <div class="recommend-item">
+                        <img src="img/campus5.jpg" alt="图书">
+                        <p>操作系统概念（第9版）</p>
+                    </div>
+                    <div class="recommend-item">
+                        <img src="img/campus6.jpg" alt="图书">
+                        <p>MySQL必知必会</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="new-books">
+                <h3>新书上市</h3>
+                <table class="book-table">
+                    <tr>
+                        <th>图书名称</th>
+                        <th>作者</th>
+                        <th>出版日期</th>
+                        <th>价格</th>
+                    </tr>
+                    <tr>
+                        <td>深入理解计算机系统</td>
+                        <td>Randal E.Bryant</td>
+                        <td>2026-04-01</td>
+                        <td>¥99.0</td>
+                    </tr>
+                    <tr>
+                        <td>算法导论</td>
+                        <td>Thomas H.Cormen</td>
+                        <td>2026-03-15</td>
+                        <td>¥129.0</td>
+                    </tr>
+                    <tr>
+                        <td>软件工程</td>
+                        <td>Roger S.Pressman</td>
+                        <td>2026-02-20</td>
+                        <td>¥89.0</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <aside class="sidebar-right">
+            <div class="promo-card">
+                <h3>限时促销</h3>
+                <p>📚 全场图书满100减30</p>
+                <p>🔥 计算机类图书8折起</p>
+                <p>🎁 新用户首单满50减10</p>
+                <p>⏰ 活动时间：2026.04.01-04.30</p>
+            </div>
+
+            <div class="icon-group">
+                <div class="icon-item">🛒</div>
+                <div class="icon-item">🔍</div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 春韵数字展销平台 版权所有</p>
+    </footer>
+    
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box" id="modalBox">
+        <span class="close-btn" id="closeBtn">×</span>
+
+        <div class="form-panel" id="loginPanel">
+            <h2>用户登录</h2>
+            <div class="input-group">
+                <label>用户名</label>
+                <input type="text" id="loginUser">
+            </div>
+            <div class="input-group">
+                <label>密码</label>
+                <input type="password" id="loginPwd">
+            </div>
+            <button class="submit-btn" id="submitLogin">登录</button>
+            <p class="toggle-text">没有账号？<a href="#" id="toRegister">立即注册</a></p>
+        </div>
+
+        <div class="form-panel hide" id="registerPanel">
+            <h2>用户注册</h2>
+            <div class="input-group">
+                <label>用户名</label>
+                <input type="text" id="regUser">
+            </div>
+            <div class="input-group">
+                <label>密码</label>
+                <input type="password" id="regPwd">
+            </div>
+            <button class="submit-btn" id="submitRegister">注册</button>
+            <p class="toggle-text">已有账号？<a href="#" id="toLogin">立即登录</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const loginBtn = document.getElementById('loginBth');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const closeBtn = document.getElementById('closeBtn');
+    const loginPanel = document.getElementById('loginPanel');
+    const registerPanel = document.getElementById('registerPanel');
+    const toRegister = document.getElementById('toRegister');
+    const toLogin = document.getElementById('toLogin');
+
+    loginBtn.onclick = function () {
+        modalOverlay.style.display = 'flex';
+    }
+
+    closeBtn.onclick = function () {
+        modalOverlay.style.display = 'none';
+    }
+
+    toRegister.onclick = function (e) {
+        e.preventDefault();
+        loginPanel.classList.add('hide');
+        registerPanel.classList.remove('hide');
+    }
+    toLogin.onclick = function (e) {
+        e.preventDefault();
+        registerPanel.classList.add('hide');
+        loginPanel.classList.remove('hide');
+    }
+
+    const submitRegister = document.getElementById('submitRegister');
+    submitRegister.onclick = function () {
+        let username = document.getElementById('regUser').value.trim();
+        let pwd = document.getElementById('regPwd').value.trim();
+        if (!username || !pwd) {
+            alert('请输入用户名和密码！');
+            return;
+        }
+        localStorage.setItem('username', username);
+        localStorage.setItem('password', pwd);
+        alert('注册成功！请登录');
+        registerPanel.classList.add('hide');
+        loginPanel.classList.remove('hide');
+    }
+
+    const submitLogin = document.getElementById('submitLogin');
+    submitLogin.onclick = function () {
+        let user = document.getElementById('loginUser').value.trim();
+        let pwd = document.getElementById('loginPwd').value.trim();
+        let localUser = localStorage.getItem('username');
+        let localPwd = localStorage.getItem('password');
+        if (!localUser) {
+            alert('您还未注册！');
+            return;
+        }
+        if (user === localUser && pwd === localPwd) {
+            alert('登录成功！');
+            modalOverlay.style.display = 'none';
+        } else {
+            alert('用户名或密码错误！');
+        }
+    }
+</script>
+</body>
+</html>

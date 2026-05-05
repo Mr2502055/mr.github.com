@@ -1,0 +1,326 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+    font-family: "Microsoft YaHei";
+}
+
+/* 头部 */
+.site-header {
+    background: #2c3e50;
+    padding: 10px 0;
+}
+.header-container {
+    width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.site-logo img {
+    height: 50px;
+}
+.main-nav ul {
+    display: flex;
+    gap: 25px;
+}
+.main-nav a {
+    color: white;
+    font-size: 16px;
+    padding: 8px 10px;
+    display: inline-block;
+}
+
+/* 1. 登录按钮动画：背景渐变 + 缩放 */
+#loginBth {
+    background: #e74c3c;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+#loginBth:hover {
+    background: linear-gradient(to right, #e74c3c, #c0392b);
+    transform: scale(1.08);
+}
+
+/* 下拉菜单 */
+.dropdown {
+    position: relative;
+}
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 150px;
+    display: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+.dropdown-menu a {
+    color: #333;
+    display: block;
+    padding: 8px 12px;
+}
+
+/* 2. 轮播图：从下向上轮播（用@keyframes实现） */
+.carousel-box {
+    width: 1200px;
+    height: 380px;
+    margin: 15px auto;
+    overflow: hidden;
+    border-radius: 8px;
+}
+.carousel-slide {
+    width: 100%;
+    height: 300%; /* 放3张轮播图，高度设为3倍 */
+    position: relative;
+    animation: carouselUp 9s infinite linear;
+}
+.carousel-slide img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+}
+@keyframes carouselUp {
+    0% { transform: translateY(0); }
+    30% { transform: translateY(0); }
+    35% { transform: translateY(-380px); }
+    65% { transform: translateY(-380px); }
+    70% { transform: translateY(-760px); }
+    100% { transform: translateY(-760px); }
+}
+
+/* 主体布局 */
+.main-container {
+    width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 20px;
+}
+.sidebar-left {
+    width: 220px;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+}
+.sidebar-left h3 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+.category-nav li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #ddd;
+}
+.category-nav a {
+    color: #333;
+}
+
+.content-center {
+    flex: 1;
+}
+.sidebar-right {
+    width: 240px;
+}
+
+/* 图书卡片 */
+.book-showcase h3,
+.hot-recommend h3,
+.new-books h3 {
+    font-size: 20px;
+    margin: 15px 0 10px;
+    color: #2c3e50;
+    border-left: 4px solid #e74c3c;
+    padding-left: 8px;
+}
+.book-grid {
+    display: flex;
+    gap: 15px;
+}
+.book-card {
+    width: 32%;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.book-img {
+    position: relative;
+    overflow: hidden;
+}
+.book-img img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: all 0.3s ease;
+}
+.book-hover {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    padding: 6px;
+    opacity: 0;
+    transition: 0.3s;
+}
+.book-card:hover .book-hover {
+    opacity: 1;
+}
+.price {
+    color: #e74c3c;
+    font-weight: bold;
+    margin: 5px 0;
+}
+.buy-btn {
+    background: #e74c3c;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* 3. 热门图书动效：悬停右移、放大、阴影加深 */
+.recommend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.recommend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #eee;
+    padding: 8px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+.recommend-item img {
+    width: 70px;
+    height: 90px;
+    object-fit: cover;
+    transition: all 0.3s ease;
+}
+.recommend-item:hover {
+    transform: translateX(10px) scale(1.03);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25); /* 加深阴影 */
+}
+
+/* 表格 */
+.book-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+.book-table th, .book-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+.book-table th {
+    background: #f5f5f5;
+}
+
+/* 右侧促销 */
+.promo-card {
+    background: #fff5cc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+.promo-card h3 {
+    color: #e67e22;
+    margin-bottom: 8px;
+}
+.promo-card p {
+    margin: 5px 0;
+}
+
+/* 4. 图标悬停旋转（购物车、搜索） */
+.icon-group {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+.icon-item {
+    font-size: 28px;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+.icon-item:hover {
+    transform: rotate(360deg);
+}
+
+/* 底部 */
+.site-footer {
+    text-align: center;
+    padding: 20px;
+    background: #2c3e50;
+    color: white;
+    margin-top: 20px;
+}
+
+/* 弹窗 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+.modal-box {
+    background: white;
+    width: 400px;
+    padding: 30px;
+    border-radius: 10px;
+    position: relative;
+}
+.close-btn {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 24px;
+    cursor: pointer;
+}
+.hide {
+    display: none;
+}
+.input-group {
+    margin: 15px 0;
+}
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+.input-group input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.submit-btn {
+    width: 100%;
+    background: #2c3e50;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.toggle-text {
+    text-align: center;
+    margin-top: 10px;
+}
